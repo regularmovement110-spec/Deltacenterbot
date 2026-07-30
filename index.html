@@ -1,99 +1,87 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oubay Wassouf Math Telegram</title>
+    <title>الرياضيات | أوباي وصوف</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="telegram-shell">
         <header class="telegram-header">
-            <div class="avatar">OW</div>
+            <div class="avatar">م</div>
             <div class="header-info">
-                <h1>Oubay Wassouf</h1>
-                <p>Math Tutor on Telegram</p>
+                <h1>أوباي وصوف</h1>
+                <p>معلم الرياضيات على تيليجرام</p>
             </div>
-            <div class="header-badge">Online</div>
+            <div class="header-badge">متصل</div>
         </header>
 
         <div class="level-toggle">
-            <button id="levelMiddle" class="active">Middle</button>
-            <button id="levelHigh">High</button>
+            <button id="levelMiddle" class="active">إعدادي</button>
+            <button id="levelHigh">ثانوي</button>
         </div>
 
         <main class="messages-area" id="messagesArea"></main>
 
         <div class="input-area">
-            <input id="userInput" type="text" placeholder="Type a topic or question...">
-            <button id="sendBtn" aria-label="Send">➤</button>
+            <input id="userInput" type="text" placeholder="اكتب موضوعًا أو سؤالًا...">
+            <button id="sendBtn" aria-label="إرسال">➤</button>
         </div>
     </div>
 
     <script>
         const LESSONS = {
             middle: {
-                name: 'Middle',
-                topics: [
-                    'Arithmetic Sequences',
-                    'Geometric Sequences',
-                    'Operations on Numbers',
-                    'Linear Equations',
-                    'Plane Geometry'
-                ],
+                name: 'إعدادي',
+                topics: ['التتابعات الحسابية', 'التتابعات الهندسية', 'العمليات على الأعداد', 'المعادلات الخطية', 'الهندسة المستوية'],
                 botReplies: {
-                    'Arithmetic Sequences': [
-                        `<b>Arithmetic Sequence (Middle)</b><div class="math-block">aₙ = a₁ + (n−1)·r</div><p>Use this formula to find any term in an arithmetic sequence.</p><div class="example-box"><div class="label">Example</div><p>First term = 3 and common difference = 2</p><div class="math-inline">a₅ = 3 + (5−1)·2 = 11</div></div>`
+                    'التتابعات الحسابية': [
+                        '<b>التتابعات الحسابية</b><div class="math-block">aₙ = a₁ + (n−1)·r</div><p>تُستعمل هذه الصيغة لإيجاد أي حد في التتابع الحسابي.</p><div class="example-box"><div class="label">مثال</div><div class="math-inline">a₅ = 3 + (5−1)·2 = 11</div></div>'
                     ],
-                    'Geometric Sequences': [
-                        `<b>Geometric Sequence (Middle)</b><div class="math-block">aₙ = a₁ · q^(n−1)</div><p>Each term is multiplied by the same ratio.</p><div class="example-box"><div class="label">Example</div><p>First term = 2 and ratio = 3</p><div class="math-inline">a₄ = 2 · 3^(4−1) = 54</div></div>`
+                    'التتابعات الهندسية': [
+                        '<b>التتابعات الهندسية</b><div class="math-block">aₙ = a₁ · q^(n−1)</div><p>في هذا النوع تُضرب كل قيمة في نفس النسبة.</p><div class="example-box"><div class="label">مثال</div><div class="math-inline">a₄ = 2 · 3^(4−1) = 54</div></div>'
                     ],
-                    'Operations on Numbers': [
-                        `<b>Operations on Integers and Rational Numbers</b><p>Remember the sign rules:</p><div class="math-block">(+5) + (−3) = +2<br>(−6) × (+2) = −12<br>(−15) ÷ (+3) = −5</div><span class="tag">Practice with signs</span>`
+                    'العمليات على الأعداد': [
+                        '<b>العمليات على الأعداد</b><div class="math-block">(+5) + (−3) = +2<br>(−6) × (+2) = −12<br>(−15) ÷ (+3) = −5</div><p>تذكر أن إشارة الناتج تعتمد على إشارة الأعداد.</p>'
                     ],
-                    'Linear Equations': [
-                        `<b>Solving Linear Equations</b><div class="math-block">3x + 5 = 20</div><p>Step by step:</p><div class="math-block">3x = 20 − 5<br>3x = 15<br>x = 15 ÷ 3 = 5</div><div class="tag">Answer: x = 5</div>`
+                    'المعادلات الخطية': [
+                        '<b>المعادلات الخطية</b><div class="math-block">3x + 5 = 20</div><p>الخطوات:</p><div class="math-block">3x = 20 − 5<br>3x = 15<br>x = 15 ÷ 3 = 5</div><div class="tag">الحل: x = 5</div>'
                     ],
-                    'Plane Geometry': [
-                        `<b>Plane Geometry</b><p>Common area formulas:</p><div class="math-block">Square: side²<br>Rectangle: length × width<br>Triangle: ½ × base × height<br>Circle: π × r²</div>`
+                    'الهندسة المستوية': [
+                        '<b>الهندسة المستوية</b><div class="math-block">المربع: side²<br>المستطيل: length × width<br>المثلث: ½ × base × height<br>الدائرة: π × r²</div><p>يمكنني شرح أي شكل أو قانون بشكل أبسط.</p>'
                     ]
                 },
                 defaultReplies: [
-                    'Hi! Choose a topic from the buttons below or type your question.',
-                    'I can help with arithmetic, geometry, equations, and number operations.',
-                    'Try one of the lesson topics and I will explain it simply.'
+                    'اختر موضوعًا من الأزرار أدناه أو اكتب سؤالك.',
+                    'أستطيع مساعدتك في التتابعات والمعادلات والهندسة.',
+                    'اكتب اسم الدرس وسأشرح لك الفكرة بسهولة.'
                 ]
             },
             high: {
-                name: 'High',
-                topics: [
-                    'Number Sequences',
-                    'Limits and Continuity',
-                    'Differentiation',
-                    'Exponential and Logarithmic Functions',
-                    'Matrices and Determinants'
-                ],
+                name: 'ثانوي',
+                topics: ['التتابعات العددية', 'النهايات والاستمرارية', 'التفاضل', 'الدوال الأسية واللوغاريتمية', 'المصفوفات والمحددات'],
                 botReplies: {
-                    'Number Sequences': [
-                        `<b>Number Sequences (High)</b><div class="math-block">Arithmetic: aₙ = a₁ + (n−1)·r<br>Geometric: aₙ = a₁ · q^(n−1)</div><div class="example-box"><div class="label">Example</div><div class="math-inline">a₅ = 2 + 4·3 = 14</div></div>`
+                    'التتابعات العددية': [
+                        '<b>التتابعات العددية</b><div class="math-block">Arithmetic: aₙ = a₁ + (n−1)·r<br>Geometric: aₙ = a₁ · q^(n−1)</div><p>هذا الموضوع مهم جدًا في التحليل الرياضي.</p>'
                     ],
-                    'Limits and Continuity': [
-                        `<b>Limits and Continuity</b><div class="math-block">lim(x→a) f(x) = L</div><p>A function is continuous when the limit exists and equals the function value at that point.</p>`
+                    'النهايات والاستمرارية': [
+                        '<b>النهايات والاستمرارية</b><div class="math-block">lim(x→a) f(x) = L</div><p>الدالة تكون مستمرة عندما توجد النهاية وتساوي قيمة الدالة عند النقطة.</p>'
                     ],
-                    'Differentiation': [
-                        `<b>Differentiation</b><div class="math-block">f'(x) = lim(h→0) [f(x+h)−f(x)] / h</div><p>The derivative tells you the rate of change.</p>`
+                    'التفاضل': [
+                        "<b>التفاضل</b><div class=\"math-block\">f'(x) = lim(h→0) [f(x+h)−f(x)] / h</div><p>المشتقة تعطي معدل التغير للدالة.</p>"
                     ],
-                    'Exponential and Logarithmic Functions': [
-                        `<b>Exponential and Logarithmic Functions</b><div class="math-block">f(x) = aˣ<br>g(x) = logₐ(x)</div><div class="example-box"><div class="label">Example</div><div class="math-inline">log₂(8) = 3</div></div>`
+                    'الدوال الأسية واللوغاريتمية': [
+                        '<b>الدوال الأسية واللوغاريتمية</b><div class="math-block">f(x) = aˣ<br>g(x) = logₐ(x)</div><p>مثال: log₂(8) = 3 لأن 2³ = 8.</p>'
                     ],
-                    'Matrices and Determinants': [
-                        `<b>Matrices and Determinants</b><div class="math-block">A = [[a, b], [c, d]]<br>det(A) = a·d − b·c</div>`
+                    'المصفوفات والمحددات': [
+                        '<b>المصفوفات والمحددات</b><div class="math-block">A = [[a, b], [c, d]]<br>det(A) = a·d − b·c</div><p>يمكنني شرح القاعدة خطوة بخطوة.</p>'
                     ]
                 },
                 defaultReplies: [
-                    'High-level math is ready. Pick a topic or ask for a formula.',
-                    'I can explain sequences, limits, differentiation, logs, and matrices.',
-                    'Tell me the topic and I will break it down clearly.'
+                    'اختر موضوعًا من المستوى الثانوي أو اكتب سؤالًا رياضيًا.',
+                    'أقدر أشرح لك المشتقة أو النهاية أو المصفوفات.',
+                    'اكتب موضوعًا وسأقدمه لك بطريقة واضحة.'
                 ]
             }
         };
@@ -111,9 +99,9 @@
             });
         }
 
-        function addMessage(text, sender, extraClass = '') {
+        function addMessage(text, sender) {
             const div = document.createElement('div');
-            div.className = `message ${sender} ${extraClass}`.trim();
+            div.className = `message ${sender}`;
             if (sender === 'user') {
                 div.textContent = text;
             } else {
@@ -128,7 +116,7 @@
             const div = document.createElement('div');
             div.className = 'typing';
             div.id = 'typingIndicator';
-            div.innerHTML = '<span>Typing</span><span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+            div.innerHTML = '<span>يكتب</span><span class="dot"></span><span class="dot"></span><span class="dot"></span>';
             messagesArea.appendChild(div);
             scrollToBottom();
             return div;
@@ -157,7 +145,7 @@
             });
 
             const moreBtn = document.createElement('button');
-            moreBtn.textContent = '📖 More topics';
+            moreBtn.textContent = 'المزيد';
             moreBtn.addEventListener('click', () => {
                 const randomTopic = topics[Math.floor(Math.random() * topics.length)];
                 userInput.value = randomTopic;
@@ -169,42 +157,36 @@
 
         function getBotReply(userMessage, level) {
             const data = LESSONS[level];
-            const trimmed = userMessage.trim();
-            const topics = data.topics;
-
-            for (const topic of topics) {
-                if (trimmed.toLowerCase().includes(topic.toLowerCase()) || topic.toLowerCase().includes(trimmed.toLowerCase())) {
-                    const replyArray = data.botReplies[topic];
-                    if (replyArray) {
-                        return replyArray[Math.floor(Math.random() * replyArray.length)];
-                    }
+            const trimmed = userMessage.trim().toLowerCase();
+            for (const topic of data.topics) {
+                const topicLower = topic.toLowerCase();
+                if (trimmed.includes(topicLower) || topicLower.includes(trimmed)) {
+                    const arr = data.botReplies[topic];
+                    if (arr) return arr[Math.floor(Math.random() * arr.length)];
                 }
             }
 
             const keywordMap = {
-                arithmetic: 'Arithmetic Sequences',
-                geometric: 'Geometric Sequences',
-                equation: 'Linear Equations',
-                geometry: 'Plane Geometry',
-                operation: 'Operations on Numbers',
-                sequence: 'Number Sequences',
-                limit: 'Limits and Continuity',
-                continuity: 'Limits and Continuity',
-                derivative: 'Differentiation',
-                differentiation: 'Differentiation',
-                exponential: 'Exponential and Logarithmic Functions',
-                logarithm: 'Exponential and Logarithmic Functions',
-                matrix: 'Matrices and Determinants',
-                determinant: 'Matrices and Determinants'
+                'تتابع': 'التتابعات الحسابية',
+                'حسابية': 'التتابعات الحسابية',
+                'هندسية': 'التتابعات الهندسية',
+                'معادلة': 'المعادلات الخطية',
+                'هندسة': 'الهندسة المستوية',
+                'عدد': 'العمليات على الأعداد',
+                'مشتقة': 'التفاضل',
+                'تفاضل': 'التفاضل',
+                'نهاية': 'النهايات والاستمرارية',
+                'استمرارية': 'النهايات والاستمرارية',
+                'مصفوف': 'المصفوفات والمحددات',
+                'محدد': 'المصفوفات والمحددات',
+                'لوغاريتم': 'الدوال الأسية واللوغاريتمية',
+                'اسية': 'الدوال الأسية واللوغاريتمية'
             };
 
-            const lower = trimmed.toLowerCase();
             for (const [key, topic] of Object.entries(keywordMap)) {
-                if (lower.includes(key)) {
-                    const replyArray = data.botReplies[topic];
-                    if (replyArray) {
-                        return replyArray[Math.floor(Math.random() * replyArray.length)];
-                    }
+                if (trimmed.includes(key)) {
+                    const arr = data.botReplies[topic];
+                    if (arr) return arr[Math.floor(Math.random() * arr.length)];
                 }
             }
 
@@ -236,8 +218,9 @@
             messagesArea.innerHTML = '';
 
             const welcome = level === 'middle'
-                ? '<b>Welcome to Middle School Math</b><p>Pick a topic or ask anything about arithmetic, equations, or geometry.</p>'
-                : '<b>Welcome to High School Math</b><p>Pick a topic or ask anything about sequences, limits, derivatives, logs, or matrices.</p>';
+                ? '<b>مرحبا في المستوى الإعدادي</b><p>اختر موضوعًا أو اكتب سؤالًا بسيطًا عن الرياضيات.</p>'
+                : '<b>مرحبا في المستوى الثانوي</b><p>اختر موضوعًا أو اكتب سؤالًا متقدمًا عن الرياضيات.</p>';
+
             const introMessage = addMessage(welcome, 'bot');
             const quickDiv = document.createElement('div');
             quickDiv.className = 'quick-replies';
