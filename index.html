@@ -1,258 +1,1277 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mathematics</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device
+width, initial-scale=1.0" />
+<title>Mathematics - 
+<style>
+ ===== */ﺍﻟﺮﻳﺎﺿﻴﺎﺕ
+ﺿﺒﻂ
+ﺇﻋﺎﺩﺓ
+
+/* ===== 
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}ﻣﻌﻠﻢ
+
+</title>
+body {
+font-family: 'Segoe UI', 'Tahoma', system-ui, sans
+serif;
+background: linear-gradient(145deg, #f6f9fc 0%, 
+#e9f2f9 100%);
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+margin: 0;
+padding: 16px;
+}ﺍﻟﺘﻄﺒﻴﻖ
+ﺻﻨﺪﻭﻕ
+
+ ===== */
+/* ===== 
+.telegram-shell {
+max-width: 480px;
+width: 100%;
+height: 780px;
+background: #ffffff;
+border-radius: 40px;
+box-shadow: 0 25px 50px -8px rgba(0, 20, 40, 
+0.25
+), 0 10px 20px -5px rgba(0, 0, 0, 0.05
+display: flex;
+flex-direction: column;
+overflow: hidden;
+);
+position: relative;
+border: 1px solid rgba(255, 255, 255, 0.3);
+backdrop-filter: blur(2px);
+}ﺍﻟﺮﺃﺱ
+
+ ===== */
+/* ===== 
+.telegram-header {
+background: linear-gradient(135deg, #ff7e5f, 
+#feb47b);
+padding: 16px 20px;
+display: flex;
+align-items: center;
+gap: 14px;
+border-bottom: none;
+flex-shrink: 0;
+}
+.avatar {
+width: 50px;
+height: 50px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.25
+backdrop-filter: blur(4px);
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 800;
+font-size: 22px;
+color: #fff;
+flex-shrink: 0;
+border: 2px solid rgba(255, 255, 255, 0.5);
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+);
+.header-info h1 {
+font-size: 20px;
+font-weight: 700;
+color: #ffffff;
+letter-spacing: 0.5px;
+text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.header-info p {
+font-size: 14px;
+color: rgba(255, 255, 255, 0.9);
+font-weight: 400;
+}
+.header-badge {
+background: rgba(255, 255, 255, 0.3);
+backdrop-filter: blur(4px);
+color: #fff;
+font-size: 12px;
+padding: 6px 14px;
+border-radius: 30px;
+font-weight: 600;
+border: 1px solid rgba(255, 255, 255, 0.4);
+}ﺍﻟﻤﺮﺣﻠﺔ
+ﺃﺯﺭﺍﺭ
+
+ ===== */
+/* ===== 
+.level-toggle {
+background: #f1f6fa;
+padding: 12px 16px;
+display: flex;
+gap: 12px;
+border-bottom: 1px solid #e2edf5;
+flex-shrink: 0;
+justify-content: center;
+}
+.level-toggle button {
+background: transparent;
+border: none;
+padding: 8px 24px;
+border-radius: 30px;
+font-size: 15px;
+font-weight: 700;
+color: #5a7a94;
+cursor: pointer;
+transition: all 0.25s ease;
+font-family: inherit;
+border: 2px solid transparent;
+}
+.level-toggle button.active {
+background: #ffffff;
+color: #ff7e5f;
+border-color: #ff7e5f;
+box-shadow: 0 4px 12px rgba(255, 126, 95, 0.2);
+}
+.level-toggle button:hover:not(.active) {
+background: #e2edf5;
+color: #2c3e50;
+}ﺍﻟﻤﺤﺎﺩﺛﺔ
+
+/* ===== 
+.messages-area {
+flex: 1;
+overflow-y: auto;ﻣﻨﻄﻘﺔ
+
+ ===== */
+padding: 20px 16px 10px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+background: #f8fafc;
+scroll-behavior: smooth;
+}
+.messages-area::-webkit-scrollbar {
+width: 5px;
+}
+.messages-area::-webkit-scrollbar-track {
+background: #f1f6fa;
+}
+.messages-area::-webkit-scrollbar-thumb {
+background: #d0dbe6;
+border-radius: 10px;
+}ﺍﻟﺮﺳﺎﺋﻞ
+ﻓﻘﺎﻋﺎﺕ
+
+ ===== */
+/* ===== 
+.message {
+max-width: 88%;
+padding: 12px 18px;
+border-radius: 20px;
+font-size: 15px;
+line-height: 1.7;
+word-break: break-word;
+animation: fadeUp 0.3s ease forwards;
+opacity: 0;
+transform: translateY(6px);
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04
+}
+);
+.message.bot {
+align-self: flex-start;
+background: #ffffff;
+color: #1a2a3a;
+border-bottom-left-radius: 6px;
+border: 1px solid #e9edf2;
+}
+.message.user {
+align-self: flex-end;
+background: linear-gradient(135deg, #4facfe, 
+#00f2fe);
+color: #fff;
+border-bottom-right-radius: 6px;
+border: none;
+}ﺍﻟﺮﻳﺎﺿﻴﺎﺕ
+ﺗﻨﺴﻴﻖ
+
+ ===== */
+/* ===== 
+.math-inline {
+background: #eef3f8;
+padding: 3px 10px;
+border-radius: 8px;
+font-family: 'Courier New', monospace;
+color: #2c3e50;
+font-size: 15px;
+direction: ltr;
+display: inline-block;
+font-weight: 600;
+}
+.math-block {
+background: #f1f6fa;
+border-radius: 12px;
+padding: 12px 16px;
+margin: 8px 0 6px;
+border-right: 4px solid #ff7e5f;
+font-family: 'Courier New', monospace;
+font-size: 16px;
+color: #1a2a3a;
+direction: ltr;
+text-align: left;
+overflow-x: auto;
+}ﺍﻟﺴﺮﻳﻌﺔ
+
+/* ===== 
+.quick-replies {
+display: flex;ﺍﻟﺮﺩﻭﺩ
+ﺃﺯﺭﺍﺭ
+
+ ===== */
+flex-wrap: wrap;
+gap: 10px;
+margin-top: 14px;
+padding-top: 10px;
+border-top: 1px solid #e2edf5;
+}
+.quick-replies button {
+background: #ffffff;
+border: 1px solid #d0dbe6;
+color: #2c3e50;
+padding: 8px 18px;
+border-radius: 30px;
+font-size: 13px;
+cursor: pointer;
+transition: all 0.2s;
+font-family: inherit;
+font-weight: 600;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+.quick-replies button:hover {
+background: #ff7e5f;
+border-color: #ff7e5f;
+color: #fff;
+transform: translateY(-2px);
+box-shadow: 0 8px 16px rgba(255, 126, 95, 0.2);
+}ﺍﻹﺩﺧﺎﻝ
+ﺣﻘﻞ
+
+ ===== */
+/* ===== 
+.input-area {
+background: #ffffff;
+padding: 12px 16px 16px;
+border-top: 1px solid #e2edf5;
+display: flex;
+gap: 12px;
+align-items: center;
+flex-shrink: 0;
+}
+.input-area input {
+flex: 1;
+background: #f1f6fa;
+border: 2px solid transparent;
+padding: 12px 18px;
+border-radius: 30px;
+color: #1a2a3a;
+font-size: 15px;
+outline: none;
+font-family: inherit;
+transition: all 0.2s;
+}
+.input-area input::placeholder {
+color: #8a9aa8;
+}
+.input-area input:focus {
+border-color: #ff7e5f;
+background: #ffffff;
+box-shadow: 0 4px 12px rgba(255, 126, 95, 0.1);
+}
+.input-area button {
+background: linear-gradient(135deg, #ff7e5f, 
+#feb47b);
+border: none;
+color: #fff;
+width: 50px;
+height: 50px;
+border-radius: 50%;
+font-size: 22px;
+cursor: pointer;
+transition: all 0.2s;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+box-shadow: 0 4px 12px rgba(255, 126, 95, 0.3);
+}
+.input-area button:hover {
+transform: scale(1.05);
+box-shadow: 0 8px 20px rgba(255, 126, 95, 0.4);
+}ﺣﺮﻛﺎﺕ
+
+ ===== */
+/* ===== 
+@keyframes fadeUp {
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+.typing {
+align-self: flex-start;
+background: #ffffff;
+padding: 10px 20px;
+border-radius: 20px;
+border-bottom-left-radius: 6px;
+display: flex;
+align-items: center;
+gap: 6px;
+color: #8a9aa8;
+font-size: 14px;
+border: 1px solid #e9edf2;
+animation: fadeUp 0.3s ease forwards;
+opacity: 0;
+}
+.typing .dot {
+display: inline-block;
+width: 8px;
+height: 8px;
+background: #ff7e5f;
+border-radius: 50%;
+animation: bounce 1.2s infinite;
+}
+.typing .dot:nth-child(2) {
+animation-delay: 0.2s;
+}
+.typing .dot:nth-child(3) {
+animation-delay: 0.4s;
+}
+@keyframes bounce {
+0%,
+60%,
+100% {
+transform: translateY(0);
+}
+30% {
+transform: translateY(-8px);
+}
+}ﺍﻟﺼﻐﻴﺮﺓ
+ﻟﻠﺸﺎﺷﺎﺕ
+
+/* ===== 
+@media (max-width: 520px) {
+.telegram-shell {
+height: 100vh;ﺍﺳﺘﺠﺎﺑﺔ
+
+ ===== */
+max-height: 820px;
+border-radius: 24px;
+}
+.message {
+max-width: 92%;
+font-size: 14px;
+}
+.level-toggle button {
+font-size: 13px;
+padding: 6px 16px;
+}
+}
+</style>
 </head>
 <body>
-    <div class="telegram-shell">
-        <header class="telegram-header">
-            <div class="avatar">م</div>
-            <div class="header-info">
-                <h1>Mathematics</h1>
-                <p>معلم الرياضيات على تيليجرام</p>
-            </div>
-            <div class="header-badge">متصل</div>
-        </header>
+<div class="telegram-shell" id="app">
+ --!>ﺍﻟﺮﺃﺱ
 
-        <div class="level-toggle">
-            <button id="levelMiddle" class="active">إعدادي</button>
-            <button id="levelHigh">ثانوي</button>
-        </div>
+<-- 
+<header class="telegram-header">
+<div class="avatar">ﻡ</div>
+<div class="header-info">
+<h1>Mathematics</h1>
+<p>ﺗﻠﻴﻐﺮﺍﻡ
+ﻋﻠﻰ
+ﺍﻟﺮﻳﺎﺿﻴﺎﺕ
+ﻣﻌﻠﻢ
 
-        <main class="messages-area" id="messagesArea"></main>
+</p>
+</div>
+<span class="header-badge">
+</header>ﺍﻟﻤﺮﺣﻠﺔ
+ﺃﺯﺭﺍﺭ
 
-        <div class="input-area">
-            <input id="userInput" type="text" placeholder="اكتب موضوعًا أو سؤالًا...">
-            <button id="sendBtn" aria-label="إرسال">➤</button>
-        </div>
-    </div>
+ --!>
+📐>span/<ﻧﺸﻂ
 
-    <script>
-        const LESSONS = {
-            middle: {
-                name: 'إعدادي',
-                topics: ['التتابعات الحسابية', 'التتابعات الهندسية', 'العمليات على الأعداد', 'المعادلات الخطية', 'الهندسة المستوية'],
-                botReplies: {
-                    'التتابعات الحسابية': [
-                        '<b>التتابعات الحسابية</b><div class="math-block">aₙ = a₁ + (n−1)·r</div><p>تُستعمل هذه الصيغة لإيجاد أي حد في التتابع الحسابي.</p><div class="example-box"><div class="label">مثال</div><div class="math-inline">a₅ = 3 + (5−1)·2 = 11</div></div>'
-                    ],
-                    'التتابعات الهندسية': [
-                        '<b>التتابعات الهندسية</b><div class="math-block">aₙ = a₁ · q^(n−1)</div><p>في هذا النوع تُضرب كل قيمة في نفس النسبة.</p><div class="example-box"><div class="label">مثال</div><div class="math-inline">a₄ = 2 · 3^(4−1) = 54</div></div>'
-                    ],
-                    'العمليات على الأعداد': [
-                        '<b>العمليات على الأعداد</b><div class="math-block">(+5) + (−3) = +2<br>(−6) × (+2) = −12<br>(−15) ÷ (+3) = −5</div><p>تذكر أن إشارة الناتج تعتمد على إشارة الأعداد.</p>'
-                    ],
-                    'المعادلات الخطية': [
-                        '<b>المعادلات الخطية</b><div class="math-block">3x + 5 = 20</div><p>الخطوات:</p><div class="math-block">3x = 20 − 5<br>3x = 15<br>x = 15 ÷ 3 = 5</div><div class="tag">الحل: x = 5</div>'
-                    ],
-                    'الهندسة المستوية': [
-                        '<b>الهندسة المستوية</b><div class="math-block">المربع: side²<br>المستطيل: length × width<br>المثلث: ½ × base × height<br>الدائرة: π × r²</div><p>يمكنني شرح أي شكل أو قانون بشكل أبسط.</p>'
-                    ]
-                },
-                defaultReplies: [
-                    'اختر موضوعًا من الأزرار أدناه أو اكتب سؤالك.',
-                    'أستطيع مساعدتك في التتابعات والمعادلات والهندسة.',
-                    'اكتب اسم الدرس وسأشرح لك الفكرة بسهولة.'
-                ]
-            },
-            high: {
-                name: 'ثانوي',
-                topics: ['التتابعات العددية', 'النهايات والاستمرارية', 'التفاضل', 'الدوال الأسية واللوغاريتمية', 'المصفوفات والمحددات'],
-                botReplies: {
-                    'التتابعات العددية': [
-                        '<b>التتابعات العددية</b><div class="math-block">Arithmetic: aₙ = a₁ + (n−1)·r<br>Geometric: aₙ = a₁ · q^(n−1)</div><p>هذا الموضوع مهم جدًا في التحليل الرياضي.</p>'
-                    ],
-                    'النهايات والاستمرارية': [
-                        '<b>النهايات والاستمرارية</b><div class="math-block">lim(x→a) f(x) = L</div><p>الدالة تكون مستمرة عندما توجد النهاية وتساوي قيمة الدالة عند النقطة.</p>'
-                    ],
-                    'التفاضل': [
-                        '<b>التفاضل</b><div class="math-block">f\'(x) = lim(h→0) [f(x+h)−f(x)] / h</div><p>المشتقة تعطي معدل التغير للدالة.</p>'
-                    ],
-                    'الدوال الأسية واللوغاريتمية': [
-                        '<b>الدوال الأسية واللوغاريتمية</b><div class="math-block">f(x) = aˣ<br>g(x) = logₐ(x)</div><p>مثال: log₂(8) = 3 لأن 2³ = 8.</p>'
-                    ],
-                    'المصفوفات والمحددات': [
-                        '<b>المصفوفات والمحددات</b><div class="math-block">A = [[a, b], [c, d]]<br>det(A) = a·d − b·c</div><p>يمكنني شرح القاعدة خطوة بخطوة.</p>'
-                    ]
-                },
-                defaultReplies: [
-                    'اختر موضوعًا من المستوى الثانوي أو اكتب سؤالًا رياضيًا.',
-                    'أقدر أشرح لك المشتقة أو النهاية أو المصفوفات.',
-                    'اكتب موضوعًا وسأقدمه لك بطريقة واضحة.'
-                ]
-            }
-        };
+<-- 
+<div class="level-toggle">
+<button class="active" data-level="middle" 
+id="levelMiddle">>button/<ﺇﻋﺪﺍﺩﻱ
 
-        let currentLevel = 'middle';
-        const messagesArea = document.getElementById('messagesArea');
-        const userInput = document.getElementById('userInput');
-        const sendBtn = document.getElementById('sendBtn');
-        const levelMiddle = document.getElementById('levelMiddle');
-        const levelHigh = document.getElementById('levelHigh');
+<button data-level="high" id="levelHigh">
+📘>button/<ﺛﺎﻧﻮﻱ
 
-        function scrollToBottom() {
-            requestAnimationFrame(() => {
-                messagesArea.scrollTop = messagesArea.scrollHeight;
-            });
-        }
+</div>ﺍﻟﺮﺳﺎﺋﻞ
+ﻣﻨﻄﻘﺔ
 
-        function addMessage(text, sender) {
-            const div = document.createElement('div');
-            div.className = `message ${sender}`;
-            if (sender === 'user') {
-                div.textContent = text;
-            } else {
-                div.innerHTML = text;
-            }
-            messagesArea.appendChild(div);
-            scrollToBottom();
-            return div;
-        }
+ --!>
+<-- 
+<div class="messages-area" 
+id="messagesArea"></div>ﺍﻹﺩﺧﺎﻝ
+ﺣﻘﻞ
 
-        function addTyping() {
-            const div = document.createElement('div');
-            div.className = 'typing';
-            div.id = 'typingIndicator';
-            div.innerHTML = '<span>يكتب</span><span class="dot"></span><span class="dot"></span><span class="dot"></span>';
-            messagesArea.appendChild(div);
-            scrollToBottom();
-            return div;
-        }
+ --!>
+<-- 
+<div class="input-area">
+📗
+<input type="text" id="userInput" 
+placeholder="ﻫﻨﺎ
+ﺳﺆﺍﻟﻚ
+ﺍﻛﺘﺐ
 
-        function removeTyping() {
-            const el = document.getElementById('typingIndicator');
-            if (el) el.remove();
-        }
+..." />
+<button id="sendBtn" aria-label="ﺇﺭﺳﺎﻝ">➤</
+button>
+</div>
+</div>ﺟﺪﻳﺪ
 
-        function appendQuickReplies(parentMessage) {
-            const quickDiv = document.createElement('div');
-            quickDiv.className = 'quick-replies';
-            const topics = LESSONS[currentLevel].topics;
-            const shuffled = [...topics].sort(() => 0.5 - Math.random());
-            const selected = shuffled.slice(0, 3);
+<script>
+// 
+=======================================
+=====================
+ //ﻣﻈﻬﺮ
 
-            selected.forEach((topic) => {
-                const btn = document.createElement('button');
-                btn.textContent = topic;
-                btn.addEventListener('click', () => {
-                    userInput.value = topic;
-                    handleUserMessage(topic);
-                });
-                quickDiv.appendChild(btn);
-            });
+,'ﻣﻊ
+ﻟﻜﻦ
+ﺍﻟﺴﺎﺑﻖ
+ﺍﻟﻤﻨﻄﻖ
+ﻧﻔﺲ
 
-            const moreBtn = document.createElement('button');
-            moreBtn.textContent = 'المزيد';
-            moreBtn.addEventListener('click', () => {
-                const randomTopic = topics[Math.floor(Math.random() * topics.length)];
-                userInput.value = randomTopic;
-                handleUserMessage(randomTopic);
-            });
-            quickDiv.appendChild(moreBtn);
-            parentMessage.appendChild(quickDiv);
-        }
+) ﺍﻟﺪﺭﻭ
+ﺱﺑﻴﺎﻧﺎﺕ
 
-        function getBotReply(userMessage, level) {
-            const data = LESSONS[level];
-            const trimmed = userMessage.trim().toLowerCase();
-            for (const topic of data.topics) {
-                const topicLower = topic.toLowerCase();
-                if (trimmed.includes(topicLower) || topicLower.includes(trimmed)) {
-                    const arr = data.botReplies[topic];
-                    if (arr) return arr[Math.floor(Math.random() * arr.length)];
-                }
-            }
+(
+// 
+=======================================
+=====================
+const LESSONS = {
+middle: {
+name: 'ﺇﻋﺪﺍﺩﻱ',
+topics: [
+'ﺍﻟﺤﺴﺎﺑﻴﺔ
+ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
 
-            const keywordMap = {
-                'تتابع': 'التتابعات الحسابية',
-                'حسابية': 'التتابعات الحسابية',
-                'هندسية': 'التتابعات الهندسية',
-                'معادلة': 'المعادلات الخطية',
-                'هندسة': 'الهندسة المستوية',
-                'عدد': 'العمليات على الأعداد',
-                'مشتقة': 'التفاضل',
-                'تفاضل': 'التفاضل',
-                'نهاية': 'النهايات والاستمرارية',
-                'استمرارية': 'النهايات والاستمرارية',
-                'مصفوف': 'المصفوفات والمحددات',
-                'محدد': 'المصفوفات والمحددات',
-                'لوغاريتم': 'الدوال الأسية واللوغاريتمية',
-                'اسية': 'الدوال الأسية واللوغاريتمية'
-            };
+,'ﺍﻟﻬﻨﺪﺳﻴﺔ
 
-            for (const [key, topic] of Object.entries(keywordMap)) {
-                if (trimmed.includes(key)) {
-                    const arr = data.botReplies[topic];
-                    if (arr) return arr[Math.floor(Math.random() * arr.length)];
-                }
-            }
+,'ﺍﻷﻋﺪﺍﺩ
+ﺍﻷﻭﻟﻰ
+ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
+ﻋﻠﻰ
+ﺍﻟﺪﺭﺟﺔ
 
-            const defs = data.defaultReplies;
-            return defs[Math.floor(Math.random() * defs.length)];
-        }
+,'
+'
+ ],
+botReplies: {ﺍﻟﻤﺴﺘﻮﻳﺔ
 
-        function handleUserMessage(text) {
-            const value = text.trim();
-            if (!value) return;
+] :'ﺍﻟﺤﺴﺎﺑﻴﺔ
 
-            addMessage(value, 'user');
-            userInput.value = '';
-            addTyping();
+📐
+ &lt;b&gt;
++
+<b&gt;ﺍﻟﻌﺎﻣﺔ
 
-            setTimeout(() => {
-                removeTyping();
-                const reply = getBotReply(value, currentLevel);
-                const botMessage = addMessage(reply, 'bot');
-                appendQuickReplies(botMessage);
-            }, 700);
-        }
+'
+'ﻋﻤﻠﻴﺎﺕ
+ﺍﻟﻤﻌﺎﺩﻻﺕ
+ﻣﻦ
+ﺍﻟﻬﻨﺪﺳﺔ
 
-        function changeLevel(level) {
-            if (level === currentLevel) return;
-            currentLevel = level;
-            levelMiddle.classList.toggle('active', level === 'middle');
-            levelHigh.classList.toggle('active', level === 'high');
-            messagesArea.innerHTML = '';
+'ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
 
-            const welcome = level === 'middle'
-                ? '<b>مرحبا في المستوى الإعدادي</b><p>اختر موضوعًا أو اكتب سؤالًا بسيطًا عن الرياضيات.</p>'
-                : '<b>مرحبا في المستوى الثانوي</b><p>اختر موضوعًا أو اكتب سؤالًا متقدمًا عن الرياضيات.</p>';
+(
+'ﺍﻹﻋﺪﺍﺩﻱ
 
-            const introMessage = addMessage(welcome, 'bot');
-            const quickDiv = document.createElement('div');
-            quickDiv.className = 'quick-replies';
-            LESSONS[level].topics.forEach((topic) => {
-                const btn = document.createElement('button');
-                btn.textContent = topic;
-                btn.addEventListener('click', () => {
-                    userInput.value = topic;
-                    handleUserMessage(topic);
-                });
-                quickDiv.appendChild(btn);
-            });
-            introMessage.appendChild(quickDiv);
-        }
+) 
+'ﺍﻟﺤﺴﺎﺑﻴﺔ
+ﺍﻟﺼﻴﻐﺔ
+ﺍﻟﻤﺘﺘﺎﻟﻴﺔ
 
-        sendBtn.addEventListener('click', () => {
-            const text = userInput.value.trim();
-            if (text) handleUserMessage(text);
-        });
+&lt;/b&gt;\n\n 
+:&lt;/b&gt;\n +
+<span class="math-inline"&gt;aₙ = a₁ + 
+(n−1)·r&lt;/span&gt;\n\n +
+🔹
+ &lt;b&gt;a₁&lt;/b&gt; : ﺍﻷﻭ
+ﻝ
+ &lt;b&gt;r&lt;/b&gt; : 
+ &lt;b&gt;n&lt;/b&gt; : 
+(ﺍﻟﺜﺎﺑﺖ
+ﺍﻟﺤﺪ
+ﺍﻟﺤﺪ
 
-        userInput.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                const text = userInput.value.trim();
-                if (text) handleUserMessage(text);
-            }
-        });
+\n +
+🔹ﺍﻟﻔﺮﻕ
+ﺭﻗﻢ
 
-        levelMiddle.addEventListener('click', () => changeLevel('middle'));
-        levelHigh.addEventListener('click', () => changeLevel('high'));
+) ﺍﻷﺳﺎ
+ﺱ
+\n\n +
+📌
+ &lt;b&gt;ﻣﺜﺎﻝ:&lt;/b&gt; 
+3ﺍﻷﻭﻝ
+ﺣﺪﻫﺎ
 
-        changeLevel('middle');
-    </script>
+\n +
+🔹ﻣﺘﺘﺎﻟﻴﺔ
+
+2ﻭﺃﺳﺎﺳﻬﺎ
+
+\n +
+<span class="math-inline"&gt;a₅ = 3 + (5−1)·2 = 
+11&lt;/span>
+ ],
+] :'ﺍﻟﻬﻨﺪﺳﻴﺔ
+
+📊ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
+
+ &lt;b&gt;
+(
+'ﺍﻹﻋﺪﺍﺩﻱ
+
++
+<b&gt;ﺍﻟﻌﺎﻣﺔ
+ﺍﻟﺼﻴﻐﺔ
+
+) ﺍﻟﻬﻨﺪﺳﻴ
+ﺔﺍﻟﻤﺘﺘﺎﻟﻴﺔ
+
+&lt;/b&gt;\n\n 
+:&lt;/b&gt;\n +
+<span class="math-inline"&gt;aₙ = a₁ · 
+q^(n−1)&lt;/span&gt;\n\n +
+🔹
+ &lt;b&gt;a₁&lt;/b&gt; : ﺍﻷﻭ
+ﻝ
+ &lt;b&gt;q&lt;/b&gt; : 
+(ﺍﻟﺤﺪ
+ﺍﻟﺜﺎﺑﺘﺔ
+
+\n +
+🔹ﺍﻟﻨﺴﺒﺔ
+
+ &lt;b&gt;n&lt;/b&gt; : ﺍﻟﺤ
+ﺪﺭﻗﻢ
+
+) ﺍﻷﺳﺎ
+ﺱ
+\n\n +
+📌
+3
+ &lt;b&gt;ﻣﺜﺎﻝ:&lt;/b&gt; ﻭﺃﺳﺎﺳﻬ
+ﺎ
+] :'
+2ﺍﻷﻭﻝ
+ﺣﺪﻫﺎ
+
+\n +
+🔹ﻣﺘﺘﺎﻟﻴﺔ
+
+\n +
+<span class="math-inline"&gt;a₄ = 2 · 3^(4−1) = 
+54&lt;/span>
+ ],
+'ﺍﻷﻋﺪﺍﺩ
+
+🧮ﻋﻠﻰ
+
+ &lt;b&gt;
+▪️ﻋﻤﻠﻴﺎﺕ
+ﻭﺍﻟﻨﺴﺒﻴﺔ
+ﺍﻟﺼﺤﻴﺤﺔ
+ﺍﻷﻋﺪﺍﺩ
+ﻋﻠﻰ
+ﻋﻤﻠﻴﺎﺕ
+
+&lt;/
+b&gt;\n\n +
+ &lt;b&gt;ﺍﻟﺠﻤﻊ:&lt;/b&gt; &lt;span class="math
+inline"&gt;(+5) + (−3) = +2&lt;/span&gt;\n +
+ &lt;b&gt;ﺍﻟﻄﺮﺡ:&lt;/b&gt; &lt;span class="math
+▪️
+▪️
+inline"&gt;(+7) − (+4) = +3&lt;/span&gt;\n +
+ &lt;b&gt;ﺍﻟﻀﺮﺏ:&lt;/b&gt; &lt;span class="math
+inline"&gt;(−6) × (+2) = −12&lt;/span&gt;\n +
+▪️ﺍﻟﺴﺎﻟﺒﺔ.
+ﺍﻹﺷﺎﺭﺍﺕ
+
+ &lt;b&gt;ﺍﻟﻘﺴﻤﺔ:&lt;/b&gt; &lt;span class="math
+inline"&gt;(−15) ÷ (+3) = −5&lt;/span&gt;\n\n +
+💡ﻋﺪﺩ
+
+ ],
+] :'ﺍﻷﻭﻟﻰ
+ﺍﻟﺪﺭﺟﺔ
+ﻣﻦ
+ﻋﻠﻰ
+ﺗﻌﺘﻤﺪ
+ﺍﻟﻤﻌﺎﺩﻻﺕ
+
+✏️
+ &lt;b&gt;ﺍﻷﻭﻟﻰ
+ﺍﻟﺪﺭﺟﺔ
+
+'ﻣﻦ
+
+n
+\ﺍﻟﻨﺎﺗﺞ
+ﺇﺷﺎﺭﺓ
+ﺍﻟﻤﻌﺎﺩﻻﺕ
+ﺗﺬﻛﺮ:
+ﺣﻞ
+
+&lt;/b&gt;
+\n\n +
+🔹
+ &lt;b&gt;ﻣﺜﺎﻝ:&lt;/b&gt; &lt;span class="math
+inline"&gt;3x + 5 = 20&lt;/span&gt;\n\n +ﺍﻟﺨﻄﻮﺍﺕ:
+
++ 
+1. &lt;span class="math-inline"&gt;3x = 20 − 5&lt;/
+span&gt;\n +
+2. &lt;span class="math-inline"&gt;3x = 15&lt;/
+span&gt;\n +
+3. &lt;span class="math-inline"&gt;x = 15 ÷ 3 = 
+5&lt;/span&gt;\n\n +
+<
+lt;b&gt;x = 5&lt;/b
+& ﺍﻟﺤﻞ
+:
+✅
+ ],
+] :'ﺍﻟﻤﺴﺘﻮﻳﺔ
+
+📐ﺍﻟﻬﻨﺪﺳﺔ
+
+ &lt;b&gt;
+(
+'ﺍﻟﻤﺴﺎﺣﺎﺕ
+
+▪️
+) ﺍﻟﻤﺴﺘﻮﻳ
+ﺔﺍﻟﻬﻨﺪﺳﺔ
+
+&lt;/b&gt;
+\n\n +
+ &lt;b&gt;ﻣﺮﺑﻊ:&lt;/b&gt; ﺍﻟﻤﺴﺎﺣﺔ = &lt;span 
+class="math-inline"&gt; ﺍﻟﻀﻠﻊ
+²
+▪️
+&lt;/span&gt;\n +
+ &lt;b&gt;ﻣﺴﺘﻄﻴﻞ:&lt;/b&gt; ﺍﻟﻤﺴﺎﺣﺔ = &lt;span 
+class="math-inline"&gt;ﺍﻟﻌﺮﺽ
+
+▪️
+ × ﺍﻟﻄﻮ
+ﻝ
+&lt;/span&gt;
+\n +
+ &lt;b&gt;ﻣﺜﻠﺚ:&lt;/b&gt; ﺍﻟﻤﺴﺎﺣﺔ = &lt;span 
+class="math-inline"&gt;½ × ﺍﻻﺭﺗﻔﺎ
+ﻉ
+▪️
+ × ﺍﻟﻘﺎﻋﺪ
+ﺓ
+&lt;/
+span&gt;\n +
+ &lt;b&gt;ﺩﺍﺋﺮﺓ:&lt;/b&gt; ﺍﻟﻤﺴﺎﺣﺔ = &lt;span 
+class="math-inline"&gt;π × ﻧﻖ
+² &lt;/span&gt;\n\n +
+📌
+ &lt;b&gt;ﻣﺜﺎﻝ:&lt;/b&gt; 
+5\n +ﻭﻋﺮﺿﻪ
+
+8ﻃﻮﻟﻪ
+
+lt;span class="math-inline"&gt;8 × 5 = 
+40&lt;/spanﻣﺴﺘﻄﻴﻞ
+
+& = 
+<
+ ]
+},ﺍﻟﻤﺴﺎﺣﺔ
+
+defaultReplies: [
+📚
+ •
+n
+\ﻣﻦ
+ﺍﻟﺤﺴﺎﺑﻴﺔ
+ﺍﻟﻤﻌﺎﺩﻻﺕ
+ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
+
+ •
+n
+\
+ •
+nﺍﻷﻋﺪﺍﺩ
+ﺍﻟﻤﺴﺘﻮﻳﺔ,
+ﺍﻟﻬﻨﺪﺳﺔ
+
+ •
+n
+\
+\ﺍﻟﻤﻮﺍﺿﻴﻊ:
+ﻋﻤﻠﻴﺎﺕ
+ﻋﻠﻰ
+ﺍﻟﺪﺭﺟﺔ
+ﺍﻛﺘﺐ
+ﺍﻷﻭﻟﻰ
+ﺷﺮﺣﻪ.
+ﺗﺮﻳﺪ
+ﺍﻟﺬﻱ
+ﺍﻟﺪﺭﺱ
+ﺍﺳﻢ
+ﺃﺣﺪ
+
+ •
+n
+\ﺍﺧﺘﺮ
+ﺍﻟﻬﻨﺪﺳﻴﺔ
+ﻣﺮﺣﺒًﺎ!
+ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
+ﻟﻤﺴﺎﻋﺪﺗﻚ!
+
+ ]
+},
+high: {
+name: 'ﺛﺎﻧﻮﻱ',
+topics: [
+,'(ﻭﻫﻨﺪﺳﻴﺔ
+
+,'ﻭﺍﻻﺗﺼﺎﻝ
+ﺣﺴﺎﺑﻴﺔ
+ﺍﻟﻨﻬﺎﻳﺎﺕ
+
+,'ﺍﻻﺷﺘﻘﺎﻕ
+
+,'
+'ﻭﺍﻟﻠﻮﻏﺎﺭﻳﺘﻤﻴﺔ
+
+) 
+'ﺍﻟﻌﺪﺩﻳﺔ
+ﺍﻷﺳﻴﺔ
+
+'ﻭﺍﻟﻤﺤﺪﺩﺍﺕ
+ﺍﻟﺪﻭﺍﻝ
+ﺍﻟﻤﺼﻔﻮﻓﺎﺕ
+
+ ],
+botReplies: {
+] :'(ﻭﻫﻨﺪﺳﻴﺔ
+ﺣﺴﺎﺑﻴﺔ
+
+) 
+'ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
+
+'ﺍﻟﻌﺪﺩﻳﺔ
+
+'ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
+ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
+
+📈
+ &lt;b&gt;
+(ﺛﺎﻧﻮﻱ
+
+) ﺍﻟﻌﺪﺩﻳ
+ﺔ
+'ﻫﻨﺎ
+ﺃﻧﺎ
+
+👨‍🏫
+&lt;/b&gt;\n\n +
+🔹
+ &lt;b&gt;ﺣﺴﺎﺑﻴﺔ:&lt;/b&gt; &lt;span 
+class="math-inline"&gt;aₙ = a₁ + (n−1)·r&lt;/
+span&gt;\n +
+🔹
+ &lt;b&gt;ﻫﻨﺪﺳﻴﺔ:&lt;/b&gt; &lt;span 
+class="math-inline"&gt;aₙ = a₁ · q^(n−1)&lt;/
+span&gt;\n\n +
+ &lt;b&gt;
+📌ﺣﺴﺎﺑﻴﺔ
+ﻣﺘﺘﺎﻟﻴﺔ
+ﻣﺠﻤﻮﻉ
+
+:&lt;/b&gt;\n +
+<span class="math-inline"&gt;Sₙ = n/2 · (a₁ + 
+aₙ)&lt;/span&gt;\n\n +
+📌
+] :'
+ &lt;b&gt;ﻫﻨﺪﺳﻴﺔ
+ﻣﺘﺘﺎﻟﻴﺔ
+ﻣﺠﻤﻮﻉ
+
+ (q≠1):&lt;/b&gt;\n 
++
+<span class="math-inline"&gt;Sₙ = a₁ · (1 − qⁿ) / 
+(1 − q)&lt;/span>
+ ],
+'ﻭﺍﻻﺗﺼﺎﻝ
+
+🧠ﺍﻟﻨﻬﺎﻳﺎﺕ
+
+ &lt;b&gt;
+ &lt;b&gt;
+(ﺛﺎﻧﻮﻱ
+ﻧﻘﻄﺔ
+
+) ﻭﺍﻻﺗﺼﺎ
+ﻝﻋﻨﺪ
+ﺩﺍﻟﺔ
+ﺍﻟﻨﻬﺎﻳﺎﺕ
+ﻧﻬﺎﻳﺔ
+
+&lt;/b&gt;\n\n +
+🔹
+:&lt;/b&gt; &lt;span 
+class="math-inline"&gt;lim(x→a) f(x) = L&lt;/
+span&gt;\n\n +
+🔹
+ &lt;b&gt;ﺍﻻﺗﺼﺎﻝ
+ﺷﺮﻭﻁ
+
+:&lt;/b&gt;\n1. &lt;span 
+class="math-inline"&gt;f(a)&lt;/span&gt; 
+& = ﺍﻟﻨﻬﺎﻳ
+ﺔ
+ .
+n3
+\ﻣﻮﺟﻮﺩﺓ
+
+lt;span 
+class="math-inline"&gt;f(a)&lt;/spanﺍﻟﻨﻬﺎﻳﺔ
+
+<
+ ],
+] :'ﺍﻻﺷﺘﻘﺎﻕ
+
+📉
+'
+ &lt;b&gt;
+ &lt;b&gt;
+] :'
+(ﺛﺎﻧﻮﻱ
+
+) ﺍﻟﻤﺸﺘﻘ
+ﺔﺍﻻﺷﺘﻘﺎﻕ
+ﺗﻌﺮﻳﻒ
+
+ .
+n2
+\ﻣﻌﺮﻓﺔ
+
+&lt;/b&gt;\n\n +
+🔹
+:&lt;/b&gt; &lt;span 
+class="math-inline"&gt;f'(x) = lim(h→0) [f(x+h)
+−f(x)]/h&lt;/span&gt;\n\n +
+🔹
+ &lt;b&gt;ﻗﻮﺍﻋﺪ:&lt;/b&gt;\n• &lt;span 
+class="math-inline"&gt;(xⁿ)' = n·xⁿ⁻¹&lt;/span&gt;
+\n• &lt;span class="math-inline"&gt;(sin x)' = cos 
+x&lt;/span&gt;\n• &lt;span class="math-inline"&gt;
+(eˣ)' = eˣ&lt;/span>
+ ],
+'ﺍﻟﺪﻭﺍﻝ
+ﻭﺍﻟﻠﻮﻏﺎﺭﻳﺘﻤﻴﺔ
+ﺍﻷﺳﻴﺔ
+ﻭﺍﻟﻠﻮﻏﺎﺭﻳﺘﻤﻴﺔ
+ﺍﻟﺪﻭﺍﻝ
+
+📊
+ &lt;b&gt;ﺍﻷﺳﻴﺔ
+
+&lt;/b&gt;\n\n +
+🔹
+ &lt;b&gt;ﺃﺳﻴﺔ:&lt;/b&gt; &lt;span class="math
+inline"&gt;f(x) = aˣ&lt;/span&gt;\n
+🔹
+ 
+&lt;b&gt;ﻟﻮﻏﺎﺭﻳﺘﻤﻴﺔ:&lt;/b&gt; &lt;span class="math
+inline"&gt;g(x) = logₐ(x)&lt;/span&gt;\n\n +
+ &lt;b&gt;
+] :'ﺍﻟﻠﻮﻏﺎﺭﻳﺘﻢ
+ﺧﻮﺍﺹ
+
+:&lt;/b&gt;\n• &lt;span 
+class="math-inline"&gt;logₐ(x·y) = logₐx + 
+logₐy&lt;/span>
+ ],
+'ﻭﺍﻟﻤﺤﺪﺩﺍﺕ
+
+🧩ﺍﻟﻤﺼﻔﻮﻓﺎﺕ
+
+ &lt;b&gt;
+\n\n +
+🔹
+ &lt;b&gt;
+📌
+(ﺛﺎﻧﻮﻱ
+
+2
+×
+2
+) ﻭﺍﻟﻤﺤﺪﺩﺍ
+ﺕﻣﺼﻔﻮﻓﺔ
+ﺍﻟﻤﺼﻔﻮﻓﺎﺕ
+
+&lt;/b&gt;
+:&lt;/b&gt; &lt;span 
+class="math-inline"&gt;A = [[a, b], [c, d]]&lt;/
+span&gt;\n +
+🔹
+ &lt;b&gt;ﺍﻟﻤﺤﺪﺩ:&lt;/b&gt; &lt;span class="math
+inline"&gt;det(A) = a·d − b·c&lt;/span&gt;\n\n +
+ &lt;b&gt;ﻣﺜﺎﻝ:&lt;/b&gt; &lt;span class="math
+inline"&gt;A = [[2, 3], [1, 4]]&lt;/span&gt;\n det = 
+2·4 − 3·1 = 5
+ ]
+},
+defaultReplies: [ﺍﻟﻨﻬﺎﻳﺎﺕ
+
+n
+\
+ •
+n
+\ﺍﻟﻌﺪﺩﻳﺔ
+ﻭﺍﻟﻠﻮﻏﺎﺭﻳﺘﻤﻴﺔ
+ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
+ﺍﻷﺳﻴﺔ
+
+ •
+nﺍﻟﺪﻭﺍﻝ
+
+ •
+n
+\ﻣﻮﺿﻮﻋًﺎ:
+
+\ﺍﺧﺘﺮ
+ﺍﻻﺷﺘﻘﺎﻕ
+
+ •
+n
+\ﻣﺮﺣﺒًﺎ!
+ﻭﺍﻻﺗﺼﺎﻝ
+
+ •
+🎓
+ﻭﺍﻟﻤﺤﺪﺩﺍﺕ
+,ﺑﺎﻟﺘﻔﺼﻴﻞ.
+ﺗﺮﻳﺪﻩ
+ﺍﻟﻤﺼﻔﻮﻓﺎﺕ
+ﻣﻮﺿﻮﻉ
+
+ ]
+}
+};ﺍﻟﺴﺎﺑﻖ
+ﺃﻱ
+ﻟﺸﺮﺡ
+ﻫﻨﺎ
+ﺃﻧﺎ
+
+📖
+// 
+=======================================
+=====================
+ //ﺍﻟﻤﻨﻄﻖ
+ﻧﻔﺲ
+
+) ﺍﻟﻤﺴﺎﻋﺪ
+ﺓﻭﺍﻟﺪﻭﺍﻝ
+ﺍﻟﻤﺘﻐﻴﺮﺍﺕ
+
+(
+// 
+=======================================
+=====================
+let currentLevel = 'middle';
+const messagesArea = 
+document.getElementById('messagesArea');
+const userInput = 
+document.getElementById('userInput');
+const sendBtn = 
+document.getElementById('sendBtn');
+const levelMiddle = 
+document.getElementById('levelMiddle');
+const levelHigh = 
+document.getElementById('levelHigh');
+function scrollToBottom() {
+requestAnimationFrame(() => {
+messagesArea.scrollTop = 
+messagesArea.scrollHeight;
+});
+}
+function addMessage(text, sender, extraClass = 
+'') {
+const div = document.createElement('div');
+div.className = message ${sender} $
+{extraClass};
+div.innerHTML = text;
+messagesArea.appendChild(div);
+scrollToBottom();
+return div;
+}
+function addTyping() {
+const div = document.createElement('div');
+div.className = 'typing';
+div.id = 'typingIndicator';
+div.innerHTML = <span&gt;ﻳﻜﺘﺐ&lt;/
+span&gt;&lt;span class="dot"&gt;&lt;/
+span&gt;&lt;span class="dot"&gt;&lt;/
+span&gt;&lt;span class="dot"&gt;&lt;/span>;
+messagesArea.appendChild(div);
+scrollToBottom();
+return div;
+}
+function removeTyping() {
+const el = 
+document.getElementById('typingIndicator');
+if (el) el.remove();
+}
+function getBotReply(userMessage, level) {
+const data = LESSONS[level];
+const trimmed = userMessage.trim();
+const replies = data.botReplies;
+const topics = data.topics;
+for (const topic of topics) {
+if (trimmed.includes(topic) || 
+topic.includes(trimmed)) {
+const replyArray = replies[topic];
+if (replyArray) return 
+replyArray[Math.floor(Math.random() * 
+replyArray.length)];
+}
+}
+ //ﻣﺨﺘﺼﺮﺓ
+ﻣﻔﺘﺎﺣﻴﺔ
+ﻛﻠﻤﺎﺕ
+
+const keywords = { '
+' ,'ﺍﻻﺷﺘﻘﺎﻕ
+
+' :'ﺍﺷﺘﻘﺎﻕ
+
+ ,'ﺍﻟﺤﺴﺎﺑﻴﺔ
+
+' ,'ﺍﻟﻬﻨﺪﺳﻴﺔ
+ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
+
+' :'ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
+ﺣﺴﺎﺑﻴﺔ
+
+' :'ﻫﻨﺪﺳﻴﺔ
+
+'
+': ﻧﻬﺎﻳ
+ﺔ
+,'ﻭﺍﻻﺗﺼﺎﻝ
+ﻣﺼﻔﻮﻓﺔ
+ﺍﻟﻨﻬﺎﻳﺎﺕ
+
+' ,'
+'ﻭﺍﻟﻠﻮﻏﺎﺭﻳﺘﻤﻴﺔ
+ﺍﻷﺳﻴﺔ
+ﺍﻟﺪﻭﺍﻝ
+
+' :'ﻟﻮﻏﺎﺭﻳﺘﻢ
+
+ :'
+;{ '
+for (const [key, topic] of 
+Object.entries(keywords)) {
+if (trimmed.includes(key)) {
+const replyArray = replies[topic];
+if (replyArray) return 
+replyArray[Math.floor(Math.random() * 
+replyArray.length)];
+}
+}
+const defs = data.defaultReplies;
+return defs[Math.floor(Math.random() * 
+defs.length)];
+}ﻭﺍﻟﻤﺤﺪﺩﺍﺕ
+ﺍﻟﻤﺼﻔﻮﻓﺎﺕ
+
+'
+'
+function handleUserMessage(text) {
+if (!text.trim()) return;
+addMessage(<b&gt;ﺃﻧﺖ:&lt;/b&gt; ${text}, 'user');
+userInput.value = '';
+addTyping();
+const delay = 600 + Math.random() * 800;
+setTimeout(() => {
+removeTyping();
+const reply = getBotReply(text, currentLevel);
+addMessage(reply, 'bot');
+const quickDiv = document.createElement('div');
+quickDiv.className = 'quick-replies';
+const data = LESSONS[currentLevel];
+const shuffled = [...data.topics].sort(() => 0.5 - 
+Math.random());
+const selected = shuffled.slice(0, 3);
+selected.forEach(topic => {
+const btn = document.createElement('button');
+btn.textContent = topic;
+btn.addEventListener('click', () => {
+userInput.value = topic;
+handleUserMessage(topic);
+});
+quickDiv.appendChild(btn);
+});
+const moreBtn = 
+document.createElement('button');
+moreBtn.textContent = '
+📖ﺁﺧﺮ
+ﺷﺮﺡ
+
+';
+moreBtn.addEventListener('click', () => {
+const allTopics = LESSONS[currentLevel].topics;
+const randomTopic = 
+allTopics[Math.floor(Math.random() * 
+allTopics.length)];
+userInput.value = randomTopic;
+handleUserMessage(randomTopic);
+});
+quickDiv.appendChild(moreBtn);
+const lastBotMsg = 
+messagesArea.querySelector('.message.bot:last
+of-type');
+if (lastBotMsg) 
+lastBotMsg.appendChild(quickDiv);
+else {
+const fallback = document.createElement('div');
+fallback.className = 'message bot';
+fallback.innerHTML = '
+📌ﺍﻷﺯﺭﺍﺭ
+ﻣﻦ
+ﻣﻮﺿﻮﻋًﺎ
+;':ﺃﺩﻧﺎﻩ
+
+fallback.appendChild(quickDiv);
+messagesArea.appendChild(fallback);
+}
+scrollToBottom();
+}, delay);
+}ﺍﺧﺘﺮ
+
+function changeLevel(level) {
+if (level === currentLevel) return;
+currentLevel = level;
+levelMiddle.classList.toggle('active', level === 
+'middle');
+levelHigh.classList.toggle('active', level === 
+'high');
+messagesArea.innerHTML = '';
+const welcome = level === 'middle' ?
+lt;/b&gt;!\n
+📚
+: 
+�
+�ﺳﺆﺍﻟﻚ.
+ﺍﻛﺘﺐ
+ﺃﻭ
+
+lt;/b&gt;!\n
+📚ﺳﺆﺍﻟﻚ.
+ﺍﻛﺘﺐ
+ﺃﻭ
+
+&ﺍﻹﻋﺪﺍﺩﻱ
+ﻣﻦ
+ﺍﻟﻘﺎﺋﻤﺔ
+ﺍﻟﺜﺎﻧﻮﻱ
+
+&ﻓﺼﻞ
+
+;
+lt;b&gtﻣﻮﺿﻮﻋًﺎ
+
+& ﺍﺧﺘ
+ﺮﻓﺼﻞ
+ﻣﻦ
+
+;
+lt;b&gt
+& ﻓ
+ﻲﻓﻲ
+ﺑﻚ
+ﺑﻚ
+ﻣﺮﺣﺒًﺎ
+ﻣﺮﺣﺒًﺎ
+ﺍﻟﻘﺎﺋﻤﺔ
+ﻣﻮﺿﻮﻋًﺎ
+ﺍﺧﺘﺮ
+
+;
+addMessage(welcome, 'bot');
+const data = LESSONS[level];
+const quickDiv = document.createElement('div');
+quickDiv.className = 'quick-replies';
+data.topics.forEach(topic => {
+const btn = document.createElement('button');
+btn.textContent = topic;
+btn.addEventListener('click', () => {
+userInput.value = topic;
+handleUserMessage(topic);
+});
+quickDiv.appendChild(btn);
+});
+const lastMsg = 
+messagesArea.querySelector('.message.bot:last
+of-type');
+if (lastMsg) lastMsg.appendChild(quickDiv);
+scrollToBottom();
+}
+sendBtn.addEventListener('click', () => {
+const text = userInput.value.trim();
+if (text) handleUserMessage(text);
+});
+userInput.addEventListener('keydown', (e) => {
+if (e.key === 'Enter') {
+e.preventDefault();
+const text = userInput.value.trim();
+if (text) handleUserMessage(text);
+}
+});
+levelMiddle.addEventListener('click', () => 
+changeLevel('middle'));
+levelHigh.addEventListener('click', () => 
+changeLevel('high'));
+changeLevel('middle');
+setTimeout(() => {
+const extra = document.createElement('div');
+extra.className = 'message bot';
+extra.innerHTML = ﺃﻋﻼ
+ﻩﺍﻷﺯﺭﺍﺭ
+ﻣﻦ
+ﺍﺧﺘﺮ
+ﺃﻭ
+
+💡ﺗﺮﻳﺪﻩ،
+ﺍﻟﺬﻱ
+
+ &lt;b&gt;ﻧﺼﻴﺤﺔ:&lt;/b&gt; ﺍﻛﺘ
+ﺐﺍﻟﺪﺭﺱ
+ﺍﺳﻢ
+
+messagesArea.appendChild(extra);
+scrollToBottom();
+}, 500);
+</script>
 </body>
 </html>
+.;
