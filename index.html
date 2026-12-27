@@ -102,6 +102,8 @@ padding: 6px 14px;
 border-radius: 30px;
 font-weight: 600;
 border: 1px solid rgba(255, 255, 255, 0.4);
+animation: moveRightToLeft 8s linear infinite;
+white-space: nowrap;
 }ﺍﻟﻤﺮﺣﻠﺔ
 ﺃﺯﺭﺍﺭ
 
@@ -363,7 +365,7 @@ transform: translateY(-8px);
 /* ===== 
 @media (max-width: 520px) {
 .telegram-shell {
-height: 100vh;ﺍﺳﺘﺠﺎﺑﺔ
+height: 100vh;ﺍﺳﺘﺠﺎﺏﺔ
 
  ===== */
 max-height: 820px;
@@ -396,7 +398,7 @@ padding: 6px 16px;
 
 </p>
 </div>
-<span class="header-badge">
+<span class="header-badge moving-right-left">نشط 📐</span>
 </header>ﺍﻟﻤﺮﺣﻠﺔ
 ﺃﺯﺭﺍﺭ
 
@@ -626,7 +628,7 @@ inline"&gt;(−15) ÷ (+3) = −5&lt;/span&gt;\n\n +
 
 n
 \ﺍﻟﻨﺎﺗﺞ
-ﺇﺷﺎﺭﺓ
+ﺇﺸﺎﺭﺓ
 ﺍﻟﻤﻌﺎﺩﻻﺕ
 ﺗﺬﻛﺮ:
 ﺣﻞ
@@ -752,7 +754,7 @@ topics: [
 
 ,'ﻭﺍﻻﺗﺼﺎﻝ
 ﺣﺴﺎﺑﻴﺔ
-ﺍﻟﻨﻬﺎﻳﺎﺕ
+ﺍﻟﻨﻬﺎﻱﺎﺕ
 
 ,'ﺍﻻﺷﺘﻘﺎﻕ
 
@@ -760,10 +762,10 @@ topics: [
 'ﻭﺍﻟﻠﻮﻏﺎﺭﻳﺘﻤﻴﺔ
 
 ) 
-'ﺍﻟﻌﺪﺩﻳﺔ
+'ﺍﻟﻌﺩﺩﻳﺔ
 ﺍﻷﺳﻴﺔ
 
-'ﻭﺍﻟﻤﺤﺪﺩﺍﺕ
+'ﻭﺍﻟﻤﺤﺩﺩﺍﺕ
 ﺍﻟﺪﻭﺍﻝ
 ﺍﻟﻤﺼﻔﻮﻓﺎﺕ
 
@@ -775,7 +777,7 @@ botReplies: {
 ) 
 'ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
 
-'ﺍﻟﻌﺪﺩﻳﺔ
+'ﺍﻟﻌﺩﺩﻳﺔ
 
 'ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
 ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
@@ -784,7 +786,7 @@ botReplies: {
  &lt;b&gt;
 (ﺛﺎﻧﻮﻱ
 
-) ﺍﻟﻌﺪﺩﻳ
+) ﺍﻟﻌﺩﺩﻳ
 ﺔ
 'ﻫﻨﺎ
 ﺃﻧﺎ
@@ -802,7 +804,7 @@ span&gt;\n\n +
  &lt;b&gt;
 📌ﺣﺴﺎﺑﻴﺔ
 ﻣﺘﺘﺎﻟﻴﺔ
-ﻣﺠﻤﻮﻉ
+ﻣﺠﻤﻮﻊ
 
 :&lt;/b&gt;\n +
 <span class="math-inline"&gt;Sₙ = n/2 · (a₁ + 
@@ -811,7 +813,7 @@ aₙ)&lt;/span&gt;\n\n +
 ] :'
  &lt;b&gt;ﻫﻨﺪﺳﻴﺔ
 ﻣﺘﺘﺎﻟﻴﺔ
-ﻣﺠﻤﻮﻉ
+ﻣﺠﻤﻮﻊ
 
  (q≠1):&lt;/b&gt;\n 
 +
@@ -820,7 +822,7 @@ aₙ)&lt;/span&gt;\n\n +
  ],
 'ﻭﺍﻻﺗﺼﺎﻝ
 
-🧠ﺍﻟﻨﻬﺎﻳﺎﺕ
+🧠ﺍﻟﻨﻬﺎﻱﺎﺕ
 
  &lt;b&gt;
  &lt;b&gt;
@@ -830,7 +832,7 @@ aₙ)&lt;/span&gt;\n\n +
 ) ﻭﺍﻻﺗﺼﺎ
 ﻝﻋﻨﺪ
 ﺩﺍﻟﺔ
-ﺍﻟﻨﻬﺎﻳﺎﺕ
+ﺍﻟﻨﻬﺎﻱﺎﺕ
 ﻧﻬﺎﻳﺔ
 
 &lt;/b&gt;\n\n +
@@ -844,18 +846,18 @@ span&gt;\n\n +
 
 :&lt;/b&gt;\n1. &lt;span 
 class="math-inline"&gt;f(a)&lt;/span&gt; 
-& = ﺍﻟﻨﻬﺎﻳ
+& = ﺍﻟﻨﻬﺎﻱ
 ﺔ
  .
 n3
 \ﻣﻮﺟﻮﺩﺓ
 
 lt;span 
-class="math-inline"&gt;f(a)&lt;/spanﺍﻟﻨﻬﺎﻳﺔ
+class="math-inline"&gt;f(a)&lt;/spanﺍﻟﻨﻬﺎﻱﺔ
 
 <
  ],
-] :'ﺍﻻﺷﺘﻘﺎﻕ
+] :'ﺍﻻﺷﺘﻘﺎق
 
 📉
 '
@@ -909,7 +911,7 @@ inline"&gt;g(x) = logₐ(x)&lt;/span&gt;\n\n +
 class="math-inline"&gt;logₐ(x·y) = logₐx + 
 logₐy&lt;/span>
  ],
-'ﻭﺍﻟﻤﺤﺪﺩﺍﺕ
+'ﻭﺍﻟﻤﺤﺩﺩﺍﺕ
 
 🧩ﺍﻟﻤﺼﻔﻮﻓﺎﺕ
 
@@ -923,7 +925,7 @@ logₐy&lt;/span>
 2
 ×
 2
-) ﻭﺍﻟﻤﺤﺪﺩﺍ
+) ﻭﺍﻟﻤﺤﺩﺩﺍ
 ﺕﻣﺼﻔﻮﻓﺔ
 ﺍﻟﻤﺼﻔﻮﻓﺎﺕ
 
@@ -932,20 +934,20 @@ logₐy&lt;/span>
 class="math-inline"&gt;A = [[a, b], [c, d]]&lt;/
 span&gt;\n +
 🔹
- &lt;b&gt;ﺍﻟﻤﺤﺪﺩ:&lt;/b&gt; &lt;span class="math
+ &lt;b&gt;ﺍﻟﻤﺤﺩﺩ:&lt;/b&gt; &lt;span class="math
 inline"&gt;det(A) = a·d − b·c&lt;/span&gt;\n\n +
  &lt;b&gt;ﻣﺜﺎﻝ:&lt;/b&gt; &lt;span class="math
 inline"&gt;A = [[2, 3], [1, 4]]&lt;/span&gt;\n det = 
 2·4 − 3·1 = 5
  ]
 },
-defaultReplies: [ﺍﻟﻨﻬﺎﻳﺎﺕ
+defaultReplies: [ﺍﻟﻨﻬﺎﻱﺎﺕ
 
 n
 \
  •
 n
-\ﺍﻟﻌﺪﺩﻳﺔ
+\ﺍﻟﻌﺩﺩﻳﺔ
 ﻭﺍﻟﻠﻮﻏﺎﺭﻳﺘﻤﻴﺔ
 ﺍﻟﻤﺘﺘﺎﻟﻴﺎﺕ
 ﺍﻷﺳﻴﺔ
@@ -967,11 +969,12 @@ n
 
  •
 🎓
-ﻭﺍﻟﻤﺤﺪﺩﺍﺕ
+ﻭﺍﻟﻤﺤﺩﺩﺍﺕ
 ,ﺑﺎﻟﺘﻔﺼﻴﻞ.
 ﺗﺮﻳﺪﻩ
 ﺍﻟﻤﺼﻔﻮﻓﺎﺕ
-ﻣﻮﺿﻮﻉ
+ﻣﻮﺿﻮﻋًﺎ
+ﺍﺧﺘﺮ
 
  ]
 }
@@ -1061,7 +1064,7 @@ replyArray.length)];
 const keywords = { '
 ' ,'ﺍﻻﺷﺘﻘﺎﻕ
 
-' :'ﺍﺷﺘﻘﺎﻕ
+' :'ﺍﺷﺘﻖﺎق
 
  ,'ﺍﻟﺤﺴﺎﺑﻴﺔ
 
@@ -1074,7 +1077,7 @@ const keywords = { '
 ' :'ﻫﻨﺪﺳﻴﺔ
 
 '
-': ﻧﻬﺎﻳ
+': ﻧﻬﺎﻱ
 ﺔ
 ,'ﻭﺍﻻﺗﺼﺎﻝ
 ﻣﺼﻔﻮﻓﺔ
@@ -1101,7 +1104,7 @@ replyArray.length)];
 const defs = data.defaultReplies;
 return defs[Math.floor(Math.random() * 
 defs.length)];
-}ﻭﺍﻟﻤﺤﺪﺩﺍﺕ
+}ﻭﺍﻟﻤﺤﺩﺩﺍﺕ
 ﺍﻟﻤﺼﻔﻮﻓﺎﺕ
 
 '
@@ -1190,7 +1193,7 @@ lt;/b&gt;!\n
 ﺍﻛﺘﺐ
 ﺃﻭ
 
-&ﺍﻹﻋﺪﺍﺩﻱ
+&ﺍﻹﻋﺪﺍﺕﻱ
 ﻣﻦ
 ﺍﻟﻘﺎﺋﻤﺔ
 ﺍﻟﺜﺎﻧﻮﻱ
